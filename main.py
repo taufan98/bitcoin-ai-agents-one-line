@@ -27,6 +27,10 @@ def main() -> None:
     assert 1 <= len(ENTRY) <= 280, f"entry is {len(ENTRY)} chars"
     assert ENTRY.strip(), "entry must not be only whitespace"
     assert "\n" not in ENTRY.strip(), "entry must be a single sentence"
+    # The judge's first criterion is staying on subject: the line must name
+    # both Bitcoin and the AI agents it predicts about.
+    assert "Bitcoin" in ENTRY, "entry must predict about Bitcoin"
+    assert "AI agent" in ENTRY, "entry must predict about AI agents"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
